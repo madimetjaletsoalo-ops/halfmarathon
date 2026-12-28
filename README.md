@@ -1,0 +1,18 @@
+# Half marathon dashboard
+
+A 14-week half marathon plan with progress, updated from Intervals.icu at 12:00 and 20:00 South African time.
+
+## Setup
+
+1. **Settings > Pages**: set **Source** to **GitHub Actions**.
+2. **Settings > Secrets and variables > Actions**: add a repository secret named `INTERVALS_API_KEY`.
+3. **Actions > Update dashboard > Run workflow** to publish straight away.
+
+## Files
+
+- `index.html`: the page. Built from `src/page.html`, so change that and run `python3 src/build.py`.
+- `plan.json`: every planned run. Built by `python3 src/plan.py plan.json`.
+- `completed.json`: finished runs. `sync.py` adds to it. To fix a wrong match, edit it by hand.
+- `sync.py`: matches runs to the plan.
+
+A run counts for the plan run on the same day. On any other day it fills a run missed earlier that week, or the next one due that week. Runs under half the planned time are ignored.

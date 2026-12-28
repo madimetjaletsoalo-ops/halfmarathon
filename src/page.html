@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get After It: Half Marathon Training</title>
+<meta name="description" content="14 weeks, 70 runs, one half marathon.">
+<style>
+/*FONTS*/
+:root{color-scheme:dark;--black:#0d0d0c;--panel:#171715;--bone:#ece8dd;--mute:#a09c90;--line:#35342f;--off:#45433d;--lcd:#b7c0a3;--ink:#171b11;
+--cond:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;--seg:"DSEG7",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--bone);font:400 17px/1.5 var(--body);-webkit-text-size-adjust:100%}
+main,header,footer{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h1{font:800 clamp(60px,14vw,168px)/.84 var(--cond);text-transform:uppercase;letter-spacing:-.015em}
+h2{font:800 clamp(32px,5vw,46px)/1 var(--cond);text-transform:uppercase}
+.num{font-variant-numeric:tabular-nums}
+.mute{color:var(--mute)}
+header{padding-top:40px;padding-bottom:28px}
+header p{margin-top:18px;font:600 clamp(20px,3vw,26px)/1.25 var(--cond);max-width:34ch}
+section{padding-top:64px}
+section>p{margin-top:8px;max-width:62ch;color:var(--mute)}
+/* watch */
+.watch{background:var(--lcd);color:var(--ink);border-radius:14px;box-shadow:0 0 0 6px #000,0 0 0 8px var(--line);margin:8px;display:grid;grid-template-columns:auto 1fr;gap:28px 48px;padding:32px}
+.watch .lab{font:700 18px/1.2 var(--cond);text-transform:uppercase}
+.seg{font:700 clamp(64px,13vw,128px)/1 var(--seg);position:relative;display:inline-block;margin:12px 0 10px}
+.seg i{position:absolute;right:0;top:0;opacity:.09;font-style:normal}
+.watch h2{font-size:clamp(36px,5.5vw,58px);line-height:.95;margin:8px 0 12px}
+.watch .orders{border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}
+.watch .z small,.watch .mute{color:#3b4430}
+/* progress */
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.head b{font:800 32px/1 var(--cond)}
+.bar{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin-top:18px}
+.bar div{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.bar i{height:44px;background:var(--off)}.bar i.on{background:var(--bone)}
+.bar i.next{background:var(--lcd)}
+.bar span{grid-column:1/-1;font:600 15px/1.3 var(--cond);color:var(--mute);padding-top:4px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-top:1px solid var(--line)}
+.facts div{padding:16px 16px 0 0}
+.facts b{display:block;font:800 40px/1 var(--cond)}
+.facts span{color:var(--mute);font-size:16px}
+/* weeks */
+.tabs{display:flex;gap:8px;margin:20px 0 8px;flex-wrap:wrap}
+button{font:700 18px/1 var(--cond);text-transform:uppercase;color:var(--bone);background:none;border:1px solid #6b685e;padding:12px 16px;min-height:44px;cursor:pointer;border-radius:3px}
+button[aria-pressed=true]{background:var(--bone);color:var(--black);border-color:var(--bone)}
+button:hover{border-color:var(--bone)}
+:focus-visible{outline:3px solid var(--lcd);outline-offset:3px}
+details.wk{border-top:1px solid var(--line)}
+details.wk>summary{display:grid;grid-template-columns:120px 1fr auto;gap:16px;align-items:center;padding:18px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+.wk>summary strong{font:800 30px/1 var(--cond);text-transform:uppercase}
+.wk>summary .sum{color:var(--mute)}
+.pips{display:flex;gap:3px}.pips i{width:14px;height:14px;background:var(--off)}.pips i.on{background:var(--bone)}.pips i.next{background:var(--lcd)}
+.run{display:grid;grid-template-columns:120px 1fr auto;gap:16px;padding:16px 0;border-top:1px solid #2a2926;align-items:start}
+.run .d{font:700 20px/1.25 var(--cond);text-transform:uppercase}
+.run h3{font:700 24px/1.1 var(--cond)}
+.run .kind{color:var(--mute);font-size:16px;margin-top:2px}
+.run .right{text-align:right;font:700 20px/1.25 var(--cond);display:grid;gap:8px;justify-items:end}
+.run.done h3::before{content:"✓ ";color:var(--lcd)}
+.run.next{box-shadow:inset 4px 0 0 var(--lcd);padding-left:14px}
+.run details{margin-top:8px}
+.run details summary{cursor:pointer;text-decoration:underline;text-underline-offset:4px;padding:6px 0;list-style:none;display:inline-block}
+.orders ol{display:grid;gap:10px}
+.z{display:grid;grid-template-columns:52px 1fr;gap:4px 10px}
+.z>b{font:800 24px/1.15 var(--cond)}
+.z ul{display:grid;gap:2px}
+.z li{display:grid;grid-template-columns:60px max-content 1fr;gap:0 12px;align-items:baseline}
+.z li span:first-child{font-weight:600}
+.z small{font-size:16px;color:var(--mute)}
+.log{margin-top:14px;font-size:16px}
+/* tables + chart */
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th{font:700 17px/1.2 var(--cond);text-align:left;color:var(--mute);padding:8px 16px 8px 0}
+td{border-top:1px solid var(--line);padding:12px 16px 12px 0;vertical-align:top}
+td:first-child{font-weight:600}
+.chart{display:grid;grid-template-columns:repeat(14,1fr);gap:6px;margin-top:28px;align-items:end}
+.chart button{all:unset;cursor:default;display:grid;grid-template-rows:200px auto;text-align:center;font:600 16px/1.3 var(--cond);color:var(--mute);min-width:0}
+.chart button:focus-visible{outline:3px solid var(--lcd)}
+.chart .col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.chart .p{width:min(100%,40px);background:#5a574e;border-radius:4px 4px 0 0;position:relative;overflow:hidden}
+.chart .p i{position:absolute;inset:auto 0 0;background:var(--bone)}
+.chart button:hover .p,.chart button:focus .p{background:#77736a}
+.read{min-height:1.6em;margin-top:12px}
+.key{display:flex;gap:20px;margin-top:14px;font-size:16px;color:var(--mute)}.key i{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-1px}
+footer{padding-top:72px;padding-bottom:64px}
+footer strong{font:800 clamp(44px,9vw,96px)/.9 var(--cond);text-transform:uppercase;display:block}
+footer p{margin-top:16px;color:var(--mute);max-width:62ch}
+@media(max-width:720px){
+ .watch{grid-template-columns:1fr;padding:24px 20px;gap:20px}
+ .facts{grid-template-columns:1fr 1fr}
+ .bar{grid-template-columns:repeat(7,1fr);gap:10px 6px}.bar i{height:32px}
+ details.wk>summary{grid-template-columns:1fr auto;gap:4px 12px}.wk>summary .sum{grid-column:1/-1;grid-row:2}
+ .run{grid-template-columns:1fr auto;gap:4px 12px}.run .d{grid-column:1/-1;color:var(--mute)}
+ .z li{grid-template-columns:60px 1fr}.z small{grid-column:2}
+ .chart{gap:3px}.chart .v{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>Get after it</h1>
+ <p>14 weeks. 70 runs. One half marathon.</p>
+</header>
+<main>
+ <div class="watch" id="watch"></div>
+ <section aria-labelledby="hp"><div class="head"><h2 id="hp">Progress</h2><b class="num" id="pct"></b></div>
+  <div class="bar" id="bar" role="progressbar" aria-label="Runs completed" aria-valuemin="0"></div>
+  <div class="facts" id="facts"></div></section>
+ <section aria-labelledby="hw"><h2 id="hw">The plan</h2>
+  <p>Dates and distances are indicative. Distances marked ≈ are worked out from the pace ranges below.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Filter runs"></div><div id="weeks"></div></section>
+ <section aria-labelledby="hd"><h2 id="hd">Work done</h2><div id="log"></div></section>
+ <section aria-labelledby="hc"><h2 id="hc">Weekly distance</h2>
+  <div class="key"><span><i style="background:#5a574e"></i>Planned km</span><span><i style="background:var(--bone)"></i>Run so far</span></div>
+  <div class="chart" id="chart"></div><p class="read num" id="read" aria-live="polite"></p></section>
+ <section aria-labelledby="hz"><h2 id="hz">Paces</h2><p>Aim to stay inside the range. These get reset after a timed 5K about three weeks in.</p>
+  <div class="scroll"><table id="paces"></table></div></section>
+</main>
+<footer><strong>Missed a run? Good. Run the next one.</strong>
+ <p>Built on the Nike Run Club 14-week half marathon plan. The second speed run sits on Thursday, so there is an easy day before each long run. Personal project, not affiliated with Nike or Jocko Willink.</p><p class="num" id="checked"></p></footer>
+<script>
+const PLAN = /*PLAN*/;
+// Built-in copy, used only when completed.json can't be loaded.
+let DONE = /*DONE*/;
+const PACES = {
+ mile:["Mile pace","4:50–5:05"], k5:["5K pace","5:15–5:30"], k10:["10K pace","5:30–5:45"], tempo:["Tempo","5:45–6:00"],
+ half:["Half marathon pace","5:45–6:00"], rec:["Recovery pace","6:20–6:45"], long:["Long run","6:50 at the start, 6:10 by the end"],
+ warm:["Warm up","6:20–6:45"], cool:["Cool down","6:20–6:45"], jog:["Jog or walk","7:00–7:45"],
+ hard:["Hard (5K pace)","5:15–5:30"], easy:["Easy","6:20–6:45"], prog:["Tempo, getting faster","6:00 down to 5:45"],
+ best:["Best pace","by feel, quicker than mile pace"], hill10:["Uphill, 10K effort","by effort"], hill5:["Uphill, 5K effort","by effort"],
+ hillm:["Uphill, mile effort","by effort"], hillb:["Uphill, best effort","by effort"]
+};
+const KEY="hm-dashboard-done", $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let mine={}; try{mine=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let filter="all"; const opened=new Set();
+const day=s=>{const[y,m,d]=s.split("-");return new Date(+y,m-1,+d)};
+const now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const gap=d=>Math.round((d-today)/864e5);
+const fmt=(s,o={weekday:"short",day:"numeric",month:"short"})=>day(s).toLocaleDateString("en-GB",o).replace(",","");
+const clock=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const isDone=r=>!!(DONE[r.id]||mine[r.id]);
+const kmDone=r=>DONE[r.id]?DONE[r.id].km:mine[r.id]?r.km:0;
+const amount=s=>s.m?(s.m/1000)+" km":clock(s.s);
+const pace=z=>{const p=PACES[z][1];return /^\d/.test(p)?p+"/km":p};
+const dist=r=>(r.exact?"":"≈ ")+r.km+" km";
+function orders(r){return `<div class="orders"><ol>${r.groups.map(g=>`<li class="z"><b class="num">${g.reps>1?g.reps+" ×":""}</b><ul>${
+ g.steps.map(s=>`<li><span class="num">${amount(s)}</span><span>${PACES[s.zone][0]}</span><small class="num">${pace(s.zone)}</small></li>`).join("")}</ul></li>`).join("")}</ol></div>`}
+function row(r,next){
+ const d=DONE[r.id], done=isDone(r), late=!done&&gap(day(r.date))<0, can=!d&&gap(day(r.date))<=0;
+ return `<div class="run${done?" done":""}${r===next?" next":""}"><div class="d num">${fmt(r.date)}</div><div><h3>${esc(r.name)}</h3>
+ <div class="kind">${r.kind}, ${r.exact?"about ":""}${r.min} min${late?". Not logged":""}</div>
+ ${d?`<p class="log num">Ran ${d.km} km in ${d.time}, ${d.pace}/km${d.note?" ("+esc(d.note)+")":""}</p>`:""}
+ <details><summary>Show workout</summary>${orders(r)}</details></div>
+ <div class="right num"><span>${dist(r)}</span>${can?`<button type="button" data-id="${r.id}">${done?"Undo":"Mark done"}</button>`:""}</div></div>`}
+function draw(){
+ const next=PLAN.find(r=>!isDone(r)&&gap(day(r.date))>=0), n=PLAN.filter(isDone).length, race=PLAN[PLAN.length-1], left=Math.max(0,gap(day(race.date)));
+ const g=next?gap(day(next.date)):0, when=g===0?"Today":g===1?"Tomorrow":fmt(next?next.date:race.date,{weekday:"long"});
+ $("watch").innerHTML=`<div><div class="lab">Days to race day</div><div class="seg" aria-label="${left} days"><i aria-hidden="true">888</i>${String(left).padStart(3,"!")}</div><div class="mute">${fmt(race.date,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}, date to be confirmed</div></div>`+
+ (next?`<div><div class="lab num">Next run: ${when}, ${fmt(next.date,{day:"numeric",month:"long"})}</div><h2>${esc(next.name)}</h2><div class="num">${next.kind}, ${next.exact?"about ":""}${next.min} min, ${dist(next)}</div>${orders(next)}</div>`:`<div><div class="lab num">Plan finished: ${n} of ${PLAN.length} runs done</div><h2>Good.</h2><div>Recover. Then pick the next one.</div></div>`);
+ $("pct").textContent=`${n} of ${PLAN.length} runs, ${Math.round(n/PLAN.length*100)}%`;
+ const weeks=[...Array(14)].map((_,i)=>PLAN.filter(r=>r.week===i+1)), cell=r=>`<i class="${isDone(r)?"on":r===next?"next":""}" title="${fmt(r.date)}: ${esc(r.name)}"></i>`;
+ $("bar").innerHTML=weeks.map((w,i)=>`<div>${w.map(cell).join("")}<span>Wk ${i+1}</span></div>`).join("");
+ $("bar").setAttribute("aria-valuemax",PLAN.length);$("bar").setAttribute("aria-valuenow",n);
+ const km=PLAN.reduce((a,r)=>a+kmDone(r),0), all=PLAN.reduce((a,r)=>a+r.km,0), cur=Math.min(14,Math.max(1,Math.floor(-gap(day(PLAN[0].date))/7)+1));
+ $("facts").innerHTML=[[cur+" / 14","week"],[km.toFixed(1)+" km","run on this plan"],["≈ "+Math.round(Math.max(0,all-km))+" km","still to run"],[PLAN.length-n,"runs left"]].map(([b,s])=>`<div><b class="num">${b}</b><span>${s}</span></div>`).join("");
+ $("tabs").innerHTML=[["all","All"],["up","Upcoming"],["done","Completed"]].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join("");
+ $("weeks").innerHTML=weeks.map((w,i)=>{const s=w.filter(r=>filter==="all"||(filter==="done")===isDone(r));if(!s.length)return"";
+  const open=opened.has(i+1)||filter==="done";
+  return `<details class="wk" data-w="${i+1}"${open?" open":""}><summary><strong>Week ${i+1}</strong><span class="sum num">${fmt(w[0].date,{day:"numeric",month:"short"})} to ${fmt(w[4].date,{day:"numeric",month:"short"})}, ≈ ${Math.round(w.reduce((a,r)=>a+r.km,0))} km</span><span class="pips" aria-label="${w.filter(isDone).length} of 5 done">${w.map(cell).join("")}</span></summary>${s.map(r=>row(r,next)).join("")}</details>`}).join("");
+ const ran=PLAN.filter(isDone);
+ $("log").innerHTML=ran.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Run</th><th>Distance</th><th>Time</th><th>Pace</th></tr></thead><tbody>${ran.map(r=>{const d=DONE[r.id];return `<tr class="num"><td>${fmt(r.date)}</td><td>${esc(r.name)}</td><td>${d?d.km+" km":dist(r)}</td><td>${d?d.time:"Marked done"}</td><td>${d?d.pace+"/km":""}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="mute">Nothing yet. Start with the next run.</p>`;
+ const tot=weeks.map(w=>w.reduce((a,r)=>a+r.km,0)), got=weeks.map(w=>w.reduce((a,r)=>a+kmDone(r),0)), max=Math.max(...tot,...got);
+ $("chart").innerHTML=tot.map((t,i)=>`<button type="button" data-c="${i}" aria-label="Week ${i+1}: ${Math.round(t)} km planned, ${got[i].toFixed(1)} km run"><span class="col"><span class="v num">${Math.round(t)}</span><span class="p" style="height:${t/max*165}px"><i style="height:${Math.min(100,got[i]/t*100)}%"></i></span></span><span>${i+1}</span></button>`).join("");
+ const say=i=>$("read").textContent=`Week ${i+1}: ≈ ${Math.round(tot[i])} km planned, ${got[i].toFixed(1)} km run`;say(cur-1);
+ $("chart").querySelectorAll("button").forEach(b=>["mouseenter","focus","click"].forEach(e=>b.addEventListener(e,()=>say(+b.dataset.c))));
+}
+{const nx=PLAN.find(r=>!isDone(r)&&gap(day(r.date))>=0);opened.add(nx?nx.week:14)}
+$("paces").innerHTML=`<thead><tr><th>Run</th><th>Range per km</th></tr></thead><tbody>${["mile","k5","k10","tempo","rec","long","jog","best"].map(z=>`<tr><td>${PACES[z][0]}</td><td class="num">${PACES[z][1]}</td></tr>`).join("")}<tr><td>Hills</td><td>by effort</td></tr></tbody>`;
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.f){filter=b.dataset.f;draw();document.querySelector(`[data-f=${filter}]`).focus()}
+ if(b.dataset.id){const id=b.dataset.id;mine[id]?delete mine[id]:mine[id]=1;try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(x){}draw()}});
+$("weeks").addEventListener("toggle",e=>{const w=e.target.dataset.w;if(w&&filter!=="done")e.target.open?opened.add(+w):opened.delete(+w)},true);
+draw();
+const load=f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status));
+if(location.protocol!=="file:"){
+ load("completed.json").then(d=>{DONE=d;const nx=PLAN.find(r=>!isDone(r)&&gap(day(r.date))>=0);if(nx)opened.add(nx.week);draw()}).catch(()=>{});
+ load("checked.json").then(c=>{$("checked").textContent="Last checked for new runs: "+new Date(c.at).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+"."}).catch(()=>{});
+}
+</script>
+</body>
+</html>

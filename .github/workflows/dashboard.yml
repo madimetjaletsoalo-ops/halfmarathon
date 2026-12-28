@@ -1,0 +1,60 @@
+name: Update dashboard
+
+on:
+  schedule:
+    # GitHub uses UTC. 12:00 and 20:00 in South Africa (UTC+2). Runs can start a few minutes late.
+    - cron: "0 10 * * *"
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Get new runs from Intervals.icu
+        env:
+          INTERVALS_API_KEY: ${{ secrets.INTERVALS_API_KEY }}
+        run: |
+          if [ -z "$INTERVALS_API_KEY" ]; then
+            echo "::warning::Add the INTERVALS_API_KEY secret to turn on run updates."
+            exit 0
+          fi
+          python3 sync.py
+
+      - name: Save new runs
+        run: |
+          if ! git diff --quiet completed.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Log new runs" completed.json
+            git push
+          fi
+
+      - name: Collect the page
+        run: |
+          mkdir _site
+          cp index.html completed.json _site/
+          if [ -f checked.json ]; then cp checked.json _site/; fi
+
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+      - id: deploy
+        uses: actions/deploy-pages@v5

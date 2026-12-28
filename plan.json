@@ -1,0 +1,2523 @@
+[
+ {
+  "id": "w1d1",
+  "week": 1,
+  "date": "2026-12-28",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "14 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w1d2",
+  "week": 1,
+  "date": "2026-12-29",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "First Speed Run",
+  "km": 3.2,
+  "min": 20,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 8,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w1d3",
+  "week": 1,
+  "date": "2026-12-31",
+  "type": "speed",
+  "kind": "Fartlek",
+  "name": "One Hard Two Easy",
+  "km": 4.2,
+  "min": 26,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 7,
+    "steps": [
+     {
+      "zone": "hard",
+      "s": 60
+     },
+     {
+      "zone": "easy",
+      "s": 120
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w1d4",
+  "week": 1,
+  "date": "2027-01-01",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Easy Run",
+  "km": 3.8,
+  "min": 25,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 1500
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w1d5",
+  "week": 1,
+  "date": "2027-01-02",
+  "type": "long",
+  "kind": "Long run",
+  "name": "5K Run",
+  "km": 5.0,
+  "min": 33,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w2d1",
+  "week": 2,
+  "date": "2027-01-04",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "13 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w2d2",
+  "week": 2,
+  "date": "2027-01-05",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "No Time Go Time",
+  "km": 3.0,
+  "min": 18,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     },
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     },
+     {
+      "zone": "k10",
+      "s": 180
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     },
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     },
+     {
+      "zone": "mile",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w2d3",
+  "week": 2,
+  "date": "2027-01-07",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "Run Strong. Repeat.",
+  "km": 4.6,
+  "min": 27,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 4,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 90
+     },
+     {
+      "zone": "jog",
+      "s": 45
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 90
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 4,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 90
+     },
+     {
+      "zone": "jog",
+      "s": 45
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 90
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w2d4",
+  "week": 2,
+  "date": "2027-01-08",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Recovery Run with Headspace",
+  "km": 5.4,
+  "min": 35,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 2100
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w2d5",
+  "week": 2,
+  "date": "2027-01-09",
+  "type": "long",
+  "kind": "Long run",
+  "name": "Four Mile Run",
+  "km": 6.4,
+  "min": 42,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 6400.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w3d1",
+  "week": 3,
+  "date": "2027-01-11",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "12 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w3d2",
+  "week": 3,
+  "date": "2027-01-12",
+  "type": "speed",
+  "kind": "Hills",
+  "name": "Runner Up",
+  "km": 2.9,
+  "min": 19,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 5,
+    "steps": [
+     {
+      "zone": "hill10",
+      "s": 45
+     },
+     {
+      "zone": "jog",
+      "s": 75
+     },
+     {
+      "zone": "hillb",
+      "s": 15
+     },
+     {
+      "zone": "jog",
+      "s": 45
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w3d3",
+  "week": 3,
+  "date": "2027-01-14",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "Triple 7's",
+  "km": 5.3,
+  "min": 31,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 420
+     },
+     {
+      "zone": "jog",
+      "s": 150
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w3d4",
+  "week": 3,
+  "date": "2027-01-15",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Just A Run",
+  "km": 4.6,
+  "min": 30,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 1800
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w3d5",
+  "week": 3,
+  "date": "2027-01-16",
+  "type": "long",
+  "kind": "Long run",
+  "name": "Five Mile Run",
+  "km": 8.0,
+  "min": 52,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 8000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w4d1",
+  "week": 4,
+  "date": "2027-01-18",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "11 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w4d2",
+  "week": 4,
+  "date": "2027-01-19",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "The Rundown",
+  "km": 6.0,
+  "min": 36,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     }
+    ]
+   },
+   {
+    "reps": 2,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 2,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w4d3",
+  "week": 4,
+  "date": "2027-01-21",
+  "type": "speed",
+  "kind": "Tempo",
+  "name": "Tempo Run with Emily Infeld",
+  "km": 5.3,
+  "min": 32,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 420
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "tempo",
+      "s": 1500
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w4d4",
+  "week": 4,
+  "date": "2027-01-22",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Running Towards Your Goal",
+  "km": 6.1,
+  "min": 40,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 2400
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w4d5",
+  "week": 4,
+  "date": "2027-01-23",
+  "type": "long",
+  "kind": "Long run",
+  "name": "10K Run",
+  "km": 10.0,
+  "min": 65,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 10000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w5d1",
+  "week": 5,
+  "date": "2027-01-25",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "10 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w5d2",
+  "week": 5,
+  "date": "2027-01-26",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "Sneaky Speed",
+  "km": 4.5,
+  "min": 27,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 90
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 45
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 90
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 45
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 90
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 45
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w5d3",
+  "week": 5,
+  "date": "2027-01-28",
+  "type": "speed",
+  "kind": "Tempo",
+  "name": "Out Strong Back Fast",
+  "km": 4.7,
+  "min": 28,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "prog",
+      "s": 1380
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w5d4",
+  "week": 5,
+  "date": "2027-01-29",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "30 Minute Head Starts",
+  "km": 4.6,
+  "min": 30,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 1800
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w5d5",
+  "week": 5,
+  "date": "2027-01-30",
+  "type": "long",
+  "kind": "Long run",
+  "name": "Another 10K Run",
+  "km": 10.0,
+  "min": 65,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 10000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w6d1",
+  "week": 6,
+  "date": "2027-02-01",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "9 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w6d2",
+  "week": 6,
+  "date": "2027-02-02",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "Run Fast. Repeat.",
+  "km": 5.3,
+  "min": 34,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 30
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 9,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 30
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 30
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 9,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 30
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w6d3",
+  "week": 6,
+  "date": "2027-02-04",
+  "type": "speed",
+  "kind": "Hills",
+  "name": "Hill Hillier Hilliest",
+  "km": 3.6,
+  "min": 24,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "hill10",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     },
+     {
+      "zone": "hill5",
+      "s": 45
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     },
+     {
+      "zone": "hillm",
+      "s": 30
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w6d4",
+  "week": 6,
+  "date": "2027-02-05",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Run with Shalane Flanagan",
+  "km": 6.9,
+  "min": 45,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 2700
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w6d5",
+  "week": 6,
+  "date": "2027-02-06",
+  "type": "long",
+  "kind": "Long run",
+  "name": "Eight Mile Run",
+  "km": 12.5,
+  "min": 81,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 12500.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w7d1",
+  "week": 7,
+  "date": "2027-02-08",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "8 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w7d2",
+  "week": 7,
+  "date": "2027-02-09",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "The Shifter",
+  "km": 3.9,
+  "min": 24,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 240
+     },
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k10",
+      "s": 180
+     },
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "best",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w7d3",
+  "week": 7,
+  "date": "2027-02-11",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "Power Pyramid",
+  "km": 6.0,
+  "min": 36,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 30
+     },
+     {
+      "zone": "k5",
+      "s": 300
+     },
+     {
+      "zone": "jog",
+      "s": 150
+     },
+     {
+      "zone": "k10",
+      "s": 600
+     },
+     {
+      "zone": "jog",
+      "s": 180
+     },
+     {
+      "zone": "k5",
+      "s": 300
+     },
+     {
+      "zone": "jog",
+      "s": 150
+     },
+     {
+      "zone": "mile",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w7d4",
+  "week": 7,
+  "date": "2027-02-12",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Breaking Through Barriers",
+  "km": 4.8,
+  "min": 31,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 1860
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w7d5",
+  "week": 7,
+  "date": "2027-02-13",
+  "type": "long",
+  "kind": "Long run",
+  "name": "15K Run",
+  "km": 15.0,
+  "min": 98,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 15000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w8d1",
+  "week": 8,
+  "date": "2027-02-15",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "7 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w8d2",
+  "week": 8,
+  "date": "2027-02-16",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "Deuces",
+  "km": 6.0,
+  "min": 36,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     }
+    ]
+   },
+   {
+    "reps": 2,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w8d3",
+  "week": 8,
+  "date": "2027-02-18",
+  "type": "speed",
+  "kind": "Fartlek",
+  "name": "One Hard. One Easy.",
+  "km": 3.3,
+  "min": 20,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 7,
+    "steps": [
+     {
+      "zone": "hard",
+      "s": 60
+     },
+     {
+      "zone": "easy",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "hard",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w8d4",
+  "week": 8,
+  "date": "2027-02-19",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Just Another Run",
+  "km": 5.4,
+  "min": 35,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 2100
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w8d5",
+  "week": 8,
+  "date": "2027-02-20",
+  "type": "long",
+  "kind": "Long run",
+  "name": "Ten Mile Run",
+  "km": 16.0,
+  "min": 104,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 16000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w9d1",
+  "week": 9,
+  "date": "2027-02-22",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "6 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w9d2",
+  "week": 9,
+  "date": "2027-02-23",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "Rock n Roller",
+  "km": 5.4,
+  "min": 32,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 360
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k10",
+      "s": 300
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     },
+     {
+      "zone": "k5",
+      "s": 150
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     },
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 2,
+    "steps": [
+     {
+      "zone": "best",
+      "s": 30
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     },
+     {
+      "zone": "k5",
+      "s": 150
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     },
+     {
+      "zone": "k10",
+      "s": 300
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w9d3",
+  "week": 9,
+  "date": "2027-02-25",
+  "type": "speed",
+  "kind": "Tempo",
+  "name": "8K Tempo Run",
+  "km": 12.0,
+  "min": 73,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "m": 2000
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "tempo",
+      "m": 8000
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "cool",
+      "m": 2000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w9d4",
+  "week": 9,
+  "date": "2027-02-26",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Suckcess Run",
+  "km": 5.4,
+  "min": 35,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 2100
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w9d5",
+  "week": 9,
+  "date": "2027-02-27",
+  "type": "long",
+  "kind": "Long run",
+  "name": "Another Ten Mile Run",
+  "km": 16.0,
+  "min": 104,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 16000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w10d1",
+  "week": 10,
+  "date": "2027-03-01",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "5 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w10d2",
+  "week": 10,
+  "date": "2027-03-02",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "90's",
+  "km": 4.9,
+  "min": 30,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 90
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     },
+     {
+      "zone": "k10",
+      "s": 90
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     },
+     {
+      "zone": "mile",
+      "s": 90
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w10d3",
+  "week": 10,
+  "date": "2027-03-04",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "Speedurance",
+  "km": 6.0,
+  "min": 36,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 420
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "tempo",
+      "s": 600
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w10d4",
+  "week": 10,
+  "date": "2027-03-05",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Thank You Run",
+  "km": 6.9,
+  "min": 45,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 2700
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w10d5",
+  "week": 10,
+  "date": "2027-03-06",
+  "type": "long",
+  "kind": "Long run",
+  "name": "13.1K Dress Rehearsal",
+  "km": 13.1,
+  "min": 85,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 13100.0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w11d1",
+  "week": 11,
+  "date": "2027-03-08",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "4 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w11d2",
+  "week": 11,
+  "date": "2027-03-09",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "5 x 5 x 10K Pace",
+  "km": 6.3,
+  "min": 38,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 5,
+    "steps": [
+     {
+      "zone": "k10",
+      "s": 300
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w11d3",
+  "week": 11,
+  "date": "2027-03-11",
+  "type": "speed",
+  "kind": "Fartlek",
+  "name": "Two Hard. One Easy.",
+  "km": 4.4,
+  "min": 26,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 7,
+    "steps": [
+     {
+      "zone": "hard",
+      "s": 120
+     },
+     {
+      "zone": "easy",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w11d4",
+  "week": 11,
+  "date": "2027-03-12",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Whole Run with Headspace",
+  "km": 6.9,
+  "min": 45,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 2700
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w11d5",
+  "week": 11,
+  "date": "2027-03-13",
+  "type": "long",
+  "kind": "Long run",
+  "name": "20K Run",
+  "km": 20.0,
+  "min": 130,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 20000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w12d1",
+  "week": 12,
+  "date": "2027-03-15",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "3 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w12d2",
+  "week": 12,
+  "date": "2027-03-16",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "Long and Strong and Fast",
+  "km": 11.1,
+  "min": 66,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 3,
+    "steps": [
+     {
+      "zone": "k10",
+      "s": 480
+     },
+     {
+      "zone": "jog",
+      "s": 180
+     },
+     {
+      "zone": "k5",
+      "s": 240
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     },
+     {
+      "zone": "mile",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w12d3",
+  "week": 12,
+  "date": "2027-03-18",
+  "type": "speed",
+  "kind": "Tempo",
+  "name": "Bring It Down",
+  "km": 3.4,
+  "min": 20,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 300
+     },
+     {
+      "zone": "k10",
+      "s": 240
+     },
+     {
+      "zone": "k5",
+      "s": 180
+     },
+     {
+      "zone": "mile",
+      "s": 120
+     },
+     {
+      "zone": "best",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w12d4",
+  "week": 12,
+  "date": "2027-03-19",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Run with Eliud Kipchoge",
+  "km": 9.2,
+  "min": 60,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 3600
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w12d5",
+  "week": 12,
+  "date": "2027-03-20",
+  "type": "long",
+  "kind": "Long run",
+  "name": "One Hour Run",
+  "km": 9.2,
+  "min": 60,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "s": 3600
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w13d1",
+  "week": 13,
+  "date": "2027-03-22",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "2 Weeks to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w13d2",
+  "week": 13,
+  "date": "2027-03-23",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "Stronger Faster",
+  "km": 6.0,
+  "min": 37,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 180
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     }
+    ]
+   },
+   {
+    "reps": 4,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 30
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 180
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     }
+    ]
+   },
+   {
+    "reps": 4,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 30
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 180
+     },
+     {
+      "zone": "jog",
+      "s": 120
+     }
+    ]
+   },
+   {
+    "reps": 4,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 30
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w13d3",
+  "week": 13,
+  "date": "2027-03-25",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "In Control",
+  "km": 4.3,
+  "min": 26,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 360
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "mile",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 30
+     },
+     {
+      "zone": "k5",
+      "s": 180
+     },
+     {
+      "zone": "jog",
+      "s": 90
+     },
+     {
+      "zone": "k10",
+      "s": 300
+     },
+     {
+      "zone": "jog",
+      "s": 150
+     },
+     {
+      "zone": "rec",
+      "s": 420
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w13d4",
+  "week": 13,
+  "date": "2027-03-26",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "5K Head Starts",
+  "km": 5.0,
+  "min": 33,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "m": 5000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w13d5",
+  "week": 13,
+  "date": "2027-03-27",
+  "type": "long",
+  "kind": "Long run",
+  "name": "Seven Mile Run",
+  "km": 11.0,
+  "min": 72,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "long",
+      "m": 11000
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w14d1",
+  "week": 14,
+  "date": "2027-03-29",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "1 Week to Go",
+  "km": 2.3,
+  "min": 15,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 900
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w14d2",
+  "week": 14,
+  "date": "2027-03-30",
+  "type": "speed",
+  "kind": "Intervals",
+  "name": "The Speed Run Before...",
+  "km": 3.2,
+  "min": 20,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "warm",
+      "s": 300
+     }
+    ]
+   },
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "k5",
+      "s": 60
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     },
+     {
+      "zone": "k10",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     },
+     {
+      "zone": "half",
+      "s": 300
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     },
+     {
+      "zone": "k10",
+      "s": 120
+     },
+     {
+      "zone": "jog",
+      "s": 60
+     },
+     {
+      "zone": "k5",
+      "s": 60
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w14d3",
+  "week": 14,
+  "date": "2027-04-01",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Big Day Run",
+  "km": 3.8,
+  "min": 25,
+  "exact": false,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "s": 1500
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w14d4",
+  "week": 14,
+  "date": "2027-04-02",
+  "type": "recovery",
+  "kind": "Recovery",
+  "name": "Two Mile Run",
+  "km": 3.2,
+  "min": 21,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "rec",
+      "m": 3200
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "w14d5",
+  "week": 14,
+  "date": "2027-04-03",
+  "type": "race",
+  "kind": "Race day",
+  "name": "Half Marathon",
+  "km": 21.1,
+  "min": 124,
+  "exact": true,
+  "groups": [
+   {
+    "reps": 1,
+    "steps": [
+     {
+      "zone": "half",
+      "m": 21100
+     }
+    ]
+   }
+  ]
+ }
+]
