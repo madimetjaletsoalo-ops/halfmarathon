@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Get After It: Half Marathon Training</title>
+<title>Road to Durban International Marathon</title>
 <meta name="description" content="14 weeks, 70 runs, one half marathon.">
 <style>
 /*FONTS*/
@@ -13,7 +13,7 @@
 body{margin:0;background:var(--black);color:var(--bone);font:400 17px/1.5 var(--body);-webkit-text-size-adjust:100%}
 main,header,footer{max-width:1080px;margin:0 auto;padding:0 20px}
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
-h1{font:800 clamp(60px,14vw,168px)/.84 var(--cond);text-transform:uppercase;letter-spacing:-.015em}
+h1{text-wrap:balance;font:800 clamp(52px,11vw,124px)/.88 var(--cond);text-transform:uppercase;letter-spacing:-.015em}
 h2{font:800 clamp(32px,5vw,46px)/1 var(--cond);text-transform:uppercase}
 .num{font-variant-numeric:tabular-nums}
 .mute{color:var(--mute)}
@@ -29,6 +29,11 @@ section>p{margin-top:8px;max-width:62ch;color:var(--mute)}
 .watch h2{font-size:clamp(36px,5.5vw,58px);line-height:.95;margin:8px 0 12px}
 .watch .orders{border-top:2px solid var(--ink);margin-top:14px;padding-top:12px}
 .watch .z small,.watch .mute{color:#3b4430}
+/* quotes */
+.quote{margin:56px 0 0}
+blockquote{margin:0;font:700 clamp(30px,5vw,52px)/1.08 var(--cond);text-wrap:balance;max-width:24em}
+figcaption{margin-top:12px;color:var(--mute)}
+.wk .quote{margin:0;padding:4px 0 20px}.wk blockquote{font-size:24px;line-height:1.2}.wk figcaption{margin-top:4px;font-size:16px}
 /* progress */
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
 .head b{font:800 32px/1 var(--cond)}
@@ -101,11 +106,12 @@ footer p{margin-top:16px;color:var(--mute);max-width:62ch}
 </head>
 <body>
 <header>
- <h1>Get after it</h1>
+ <h1>Road to Durban International Marathon</h1>
  <p>14 weeks. 70 runs. One half marathon.</p>
 </header>
 <main>
  <div class="watch" id="watch"></div>
+ <figure class="quote" id="quote"></figure>
  <section aria-labelledby="hp"><div class="head"><h2 id="hp">Progress</h2><b class="num" id="pct"></b></div>
   <div class="bar" id="bar" role="progressbar" aria-label="Runs completed" aria-valuemin="0"></div>
   <div class="facts" id="facts"></div></section>
@@ -120,7 +126,7 @@ footer p{margin-top:16px;color:var(--mute);max-width:62ch}
   <div class="scroll"><table id="paces"></table></div></section>
 </main>
 <footer><strong>Missed a run? Good. Run the next one.</strong>
- <p>Built on the Nike Run Club 14-week half marathon plan. The second speed run sits on Thursday, so there is an easy day before each long run. Personal project, not affiliated with Nike or Jocko Willink.</p><p class="num" id="checked"></p></footer>
+ <p>Built on the Nike Run Club 14-week half marathon plan. The second speed run sits on Thursday, so there is an easy day before each long run. Personal project, not affiliated with Nike, the race, David Goggins or Jocko Willink.</p><p class="num" id="checked"></p></footer>
 <script>
 const PLAN = /*PLAN*/;
 // Built-in copy, used only when completed.json can't be loaded.
@@ -133,6 +139,25 @@ const PACES = {
  best:["Best pace","by feel, quicker than mile pace"], hill10:["Uphill, 10K effort","by effort"], hill5:["Uphill, 5K effort","by effort"],
  hillm:["Uphill, mile effort","by effort"], hillb:["Uphill, best effort","by effort"]
 };
+// One per training week, in order.
+const DEF="Discipline Equals Freedom: Field Manual", CHM="Can't Hurt Me", NF="Never Finished", J="Jocko Willink", G="David Goggins";
+const QUOTES = [
+ ["Stop researching every aspect of it and reading all about it and debating the pros and cons of it … Start doing it.",J,DEF],
+ ["We’re either getting better or we’re getting worse.",G,CHM],
+ ["Motivation is fickle. It comes and goes.",J,DEF],
+ ["Denial is the ultimate comfort zone.",G,CHM],
+ ["The shortcut is a lie. The hack doesn’t get you there.",J,DEF],
+ ["No one is going to come help you. No one’s coming to save you.",G,CHM],
+ ["If you do not believe you are disciplined, it is because you have not decided to become disciplined. Yet.",J,DEF],
+ ["Incremental progress is still progress, I said to myself. One step is all that is required to take the next one.",G,NF],
+ ["Live in defiance of the weakness and in rebellion against the decay.",J,DEF],
+ ["Pain unlocks a secret doorway in the mind, one that leads to both peak performance, and beautiful silence.",G,CHM],
+ ["We have to learn to stop looking for a sign that the hard time will end.",G,NF],
+ ["Discipline equals freedom.",J,"Extreme Ownership"],
+ ["We can’t rely on others to get us to where we need to be.",G,NF],
+ ["I don’t stop when I’m tired. I stop when I’m done.",G,CHM]
+];
+const quote=(i,lead="")=>{const[q,who,book]=QUOTES[i];return `<blockquote>“${esc(q)}”</blockquote><figcaption>${lead}${who}, <cite>${esc(book)}</cite></figcaption>`};
 const KEY="hm-dashboard-done", $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 let mine={}; try{mine=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
@@ -159,18 +184,19 @@ function row(r,next){
 function draw(){
  const next=PLAN.find(r=>!isDone(r)&&gap(day(r.date))>=0), n=PLAN.filter(isDone).length, race=PLAN[PLAN.length-1], left=Math.max(0,gap(day(race.date)));
  const g=next?gap(day(next.date)):0, when=g===0?"Today":g===1?"Tomorrow":fmt(next?next.date:race.date,{weekday:"long"});
- $("watch").innerHTML=`<div><div class="lab">Days to race day</div><div class="seg" aria-label="${left} days"><i aria-hidden="true">888</i>${String(left).padStart(3,"!")}</div><div class="mute">${fmt(race.date,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}, date to be confirmed</div></div>`+
+ $("watch").innerHTML=`<div><div class="lab">Days left in the plan</div><div class="seg" aria-label="${left} days"><i aria-hidden="true">888</i>${String(left).padStart(3,"!")}</div><div class="mute">Ends ${fmt(race.date,{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</div></div>`+
  (next?`<div><div class="lab num">Next run: ${when}, ${fmt(next.date,{day:"numeric",month:"long"})}</div><h2>${esc(next.name)}</h2><div class="num">${next.kind}, ${next.exact?"about ":""}${next.min} min, ${dist(next)}</div>${orders(next)}</div>`:`<div><div class="lab num">Plan finished: ${n} of ${PLAN.length} runs done</div><h2>Good.</h2><div>Recover. Then pick the next one.</div></div>`);
  $("pct").textContent=`${n} of ${PLAN.length} runs, ${Math.round(n/PLAN.length*100)}%`;
  const weeks=[...Array(14)].map((_,i)=>PLAN.filter(r=>r.week===i+1)), cell=r=>`<i class="${isDone(r)?"on":r===next?"next":""}" title="${fmt(r.date)}: ${esc(r.name)}"></i>`;
  $("bar").innerHTML=weeks.map((w,i)=>`<div>${w.map(cell).join("")}<span>Wk ${i+1}</span></div>`).join("");
  $("bar").setAttribute("aria-valuemax",PLAN.length);$("bar").setAttribute("aria-valuenow",n);
  const km=PLAN.reduce((a,r)=>a+kmDone(r),0), all=PLAN.reduce((a,r)=>a+r.km,0), cur=Math.min(14,Math.max(1,Math.floor(-gap(day(PLAN[0].date))/7)+1));
+ $("quote").innerHTML=quote(cur-1,`Week ${cur}. `);
  $("facts").innerHTML=[[cur+" / 14","week"],[km.toFixed(1)+" km","run on this plan"],["≈ "+Math.round(Math.max(0,all-km))+" km","still to run"],[PLAN.length-n,"runs left"]].map(([b,s])=>`<div><b class="num">${b}</b><span>${s}</span></div>`).join("");
  $("tabs").innerHTML=[["all","All"],["up","Upcoming"],["done","Completed"]].map(([k,t])=>`<button type="button" data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join("");
  $("weeks").innerHTML=weeks.map((w,i)=>{const s=w.filter(r=>filter==="all"||(filter==="done")===isDone(r));if(!s.length)return"";
   const open=opened.has(i+1)||filter==="done";
-  return `<details class="wk" data-w="${i+1}"${open?" open":""}><summary><strong>Week ${i+1}</strong><span class="sum num">${fmt(w[0].date,{day:"numeric",month:"short"})} to ${fmt(w[4].date,{day:"numeric",month:"short"})}, ≈ ${Math.round(w.reduce((a,r)=>a+r.km,0))} km</span><span class="pips" aria-label="${w.filter(isDone).length} of 5 done">${w.map(cell).join("")}</span></summary>${s.map(r=>row(r,next)).join("")}</details>`}).join("");
+  return `<details class="wk" data-w="${i+1}"${open?" open":""}><summary><strong>Week ${i+1}</strong><span class="sum num">${fmt(w[0].date,{day:"numeric",month:"short"})} to ${fmt(w[4].date,{day:"numeric",month:"short"})}, ≈ ${Math.round(w.reduce((a,r)=>a+r.km,0))} km</span><span class="pips" aria-label="${w.filter(isDone).length} of 5 done">${w.map(cell).join("")}</span></summary><figure class="quote">${quote(i)}</figure>${s.map(r=>row(r,next)).join("")}</details>`}).join("");
  const ran=PLAN.filter(isDone);
  $("log").innerHTML=ran.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Run</th><th>Distance</th><th>Time</th><th>Pace</th></tr></thead><tbody>${ran.map(r=>{const d=DONE[r.id];return `<tr class="num"><td>${fmt(r.date)}</td><td>${esc(r.name)}</td><td>${d?d.km+" km":dist(r)}</td><td>${d?d.time:"Marked done"}</td><td>${d?d.pace+"/km":""}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="mute">Nothing yet. Start with the next run.</p>`;
  const tot=weeks.map(w=>w.reduce((a,r)=>a+r.km,0)), got=weeks.map(w=>w.reduce((a,r)=>a+kmDone(r),0)), max=Math.max(...tot,...got);
