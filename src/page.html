@@ -7,7 +7,7 @@
 <meta name="description" content="14 weeks, 70 runs, one half marathon.">
 <style>
 /*FONTS*/
-:root{color-scheme:dark;--black:#0d0d0c;--panel:#171715;--bone:#ece8dd;--mute:#a09c90;--line:#35342f;--off:#45433d;--lcd:#b7c0a3;--ink:#171b11;
+:root{color-scheme:dark;--black:#0d0d0c;--panel:#171715;--bone:#ece8dd;--mute:#a09c90;--line:#35342f;--off:#45433d;--off2:#35342f;--lcd:#b7c0a3;--ink:#171b11;
 --cond:"Barlow Condensed","Arial Narrow",sans-serif;--body:"Barlow",system-ui,sans-serif;--seg:"DSEG7",monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--black);color:var(--bone);font:400 17px/1.5 var(--body);-webkit-text-size-adjust:100%}
@@ -73,7 +73,14 @@ summary::-webkit-details-marker{display:none}
 .z li{display:grid;grid-template-columns:60px max-content 1fr;gap:0 12px;align-items:baseline}
 .z li span:first-child{font-weight:600}
 .z small{font-size:16px;color:var(--mute)}
-.log{margin-top:14px;font-size:16px}
+.vs{width:auto;min-width:min(100%,440px);margin-top:12px}
+.vs th{color:var(--mute);padding:6px 24px 6px 0}.vs tbody th{border-top:1px solid var(--off2)}.vs td{padding:6px 24px 6px 0;font-weight:400;border-color:var(--off2)}
+.vs td,.vs th,.steps td,.steps th,#log td,#log th{white-space:nowrap}
+td small{display:block;font-size:15px;color:var(--lcd)}
+.steps td{padding:7px 16px 7px 0}.steps .soft td{color:var(--mute);font-weight:400}.steps .scroll{margin-top:4px}
+.track{display:block;position:relative;width:180px;height:24px;background:linear-gradient(var(--off2),var(--off2)) 0 50%/100% 2px no-repeat}
+.track i{position:absolute;top:6px;height:12px;background:#77736a;border-radius:2px}
+.track b{position:absolute;top:6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bone);box-shadow:0 0 0 2px var(--black)}
 /* tables + chart */
 .scroll{overflow-x:auto;margin-top:18px}
 table{border-collapse:collapse;width:100%;font-size:17px}
@@ -97,7 +104,10 @@ footer p{margin-top:16px;color:var(--mute);max-width:62ch}
  .facts{grid-template-columns:1fr 1fr}
  .bar{grid-template-columns:repeat(7,1fr);gap:10px 6px}.bar i{height:32px}
  details.wk>summary{grid-template-columns:1fr auto;gap:4px 12px}.wk>summary .sum{grid-column:1/-1;grid-row:2}
- .run{grid-template-columns:1fr auto;gap:4px 12px}.run .d{grid-column:1/-1;color:var(--mute)}
+ .steps .tr,.steps .key{display:none}
+ .vs{width:100%;min-width:0}.vs th,.vs td{padding-right:12px}.steps td,.steps th{padding-right:12px;font-size:15px}
+ .run{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.run .d{grid-column:1/-1;color:var(--mute)}
+ .run.logged{grid-template-columns:minmax(0,1fr)}.run.logged .right{display:none}
  .z li{grid-template-columns:60px 1fr}.z small{grid-column:2}
  .chart{gap:3px}.chart .v{font-size:14px}
 }
@@ -130,14 +140,8 @@ footer p{margin-top:16px;color:var(--mute);max-width:62ch}
 const PLAN = /*PLAN*/;
 // Built-in copy, used only when completed.json can't be loaded.
 let DONE = /*DONE*/;
-const PACES = {
- mile:["Mile pace","4:50–5:05"], k5:["5K pace","5:15–5:30"], k10:["10K pace","5:30–5:45"], tempo:["Tempo","5:45–6:00"],
- half:["Half marathon pace","5:45–6:00"], rec:["Recovery pace","6:20–6:45"], long:["Long run","6:50 at the start, 6:10 by the end"],
- warm:["Warm up","6:20–6:45"], cool:["Cool down","6:20–6:45"], jog:["Jog or walk","7:00–7:45"],
- hard:["Hard (5K pace)","5:15–5:30"], easy:["Easy","6:20–6:45"], prog:["Tempo, getting faster","6:00 down to 5:45"],
- best:["Best pace","by feel, quicker than mile pace"], hill10:["Uphill, 10K effort","by effort"], hill5:["Uphill, 5K effort","by effort"],
- hillm:["Uphill, mile effort","by effort"], hillb:["Uphill, best effort","by effort"]
-};
+const RAW = /*PACES*/;
+const PACES = Object.fromEntries(Object.entries(RAW).map(([z,p])=>[z,[p.name,p.text||p.pace.replace("-","–")]]));
 // One per training week, in order.
 const DEF="Discipline Equals Freedom: Field Manual", CHM="Can't Hurt Me", NF="Never Finished", J="Jocko Willink", G="David Goggins";
 const QUOTES = [
@@ -170,14 +174,35 @@ const isDone=r=>!!(DONE[r.id]||mine[r.id]);
 const kmDone=r=>DONE[r.id]?DONE[r.id].km:mine[r.id]?r.km:0;
 const amount=s=>s.m?(s.m/1000)+" km":clock(s.s);
 const pace=z=>{const p=PACES[z][1];return /^\d/.test(p)?p+"/km":p};
+const mmss=s=>clock(Math.round(s));
+const EASY=["warm","cool","jog"];
+const lap=x=>x.s*1000/x.m;
+// Steps that decide how the run went: everything with a target except warm up, cool down and jogs.
+const judged=d=>{const t=(d.steps||[]).filter(x=>x.target&&x.m),k=t.filter(x=>!EASY.includes(x.zone));return k.some(x=>x.zone!=="easy")?k.filter(x=>x.zone!=="easy"):k};
+const verdict=(p,[lo,hi])=>p<lo-.5?["▲",`${Math.round(lo-p)} s faster`]:p>hi+.5?["▼",`${Math.round(p-hi)} s slower`]:["●","In range"];
+const span=t=>t?mmss(t[0])+"–"+mmss(t[1]):"By feel";
+function summary(d){const k=judged(d);if(!k.length)return null;
+ const one=k.every(x=>x.zone===k[0].zone&&x.target+""===k[0].target+""), avg=k.reduce((a,x)=>a+x.s,0)*1000/k.reduce((a,x)=>a+x.m,0);
+ const hit=k.filter(x=>verdict(lap(x),x.target)[0]==="●").length;
+ return one?{name:k.length>1?k[0].name+" reps":k[0].name,want:span(k[0].target)+"/km",got:mmss(avg)+"/km",say:verdict(avg,k[0].target).join(" ")}
+  :{name:"Paced steps",want:"Several paces",got:`${hit} of ${k.length} in range`,say:""}}
+function versus(r,d){const s=summary(d);
+ const top=`<table class="vs num"><thead><tr><th></th><th>Plan</th><th>Actual</th></tr></thead><tbody><tr><th scope="row">Distance</th><td>${dist(r)}</td><td>${d.km} km</td></tr><tr><th scope="row">Time</th><td>${r.exact?"≈ ":""}${r.min} min</td><td>${d.time}</td></tr>${
+  s?`<tr><th scope="row">${s.name}</th><td>${s.want}</td><td>${s.got}${s.say?`<small>${s.say}</small>`:""}</td></tr>`:`<tr><th scope="row">Average pace</th><td>No step data</td><td>${d.pace}/km</td></tr>`}</tbody></table>`;
+ const st=(d.steps||[]).filter(x=>x.m);if(st.length<2)return top;
+ const k=st.filter(x=>x.target&&!EASY.includes(x.zone)), all=k.flatMap(x=>[...x.target,lap(x)]), lo=Math.min(...all)-8, hi=Math.max(...all)+8, at=p=>(hi-p)/(hi-lo)*100;
+ const n={}, tot={};st.forEach(x=>tot[x.name]=(tot[x.name]||0)+1);
+ return top+`<details class="steps"><summary>Every step</summary><div class="scroll"><table class="num"><thead><tr><th>Step</th><th>Target /km</th><th>Actual /km</th><th class="tr">Slower to faster</th><th></th></tr></thead><tbody>${st.map(x=>{n[x.name]=(n[x.name]||0)+1;
+  const p=lap(x), easy=EASY.includes(x.zone), v=x.target&&!easy?verdict(p,x.target):null;
+  return `<tr${easy?' class="soft"':""}><td>${esc(x.name)}${tot[x.name]>1?" "+n[x.name]:""}</td><td>${span(x.target)}</td><td>${mmss(p)}</td><td class="tr">${v?`<span class="track"><i style="left:${at(x.target[1])}%;width:${at(x.target[0])-at(x.target[1])}%"></i><b style="left:${at(p)}%"></b></span>`:""}</td><td>${v?v.join(" "):""}</td></tr>`}).join("")}</tbody></table></div><p class="kind"><span class="key">The bar is the target range and the dot is what you ran. </span>Watch pace is less exact on short steps.</p></details>`}
 const dist=r=>(r.exact?"":"≈ ")+r.km+" km";
 function orders(r){return `<div class="orders"><ol>${r.groups.map(g=>`<li class="z"><b class="num">${g.reps>1?g.reps+" ×":""}</b><ul>${
  g.steps.map(s=>`<li><span class="num">${amount(s)}</span><span>${PACES[s.zone][0]}</span><small class="num">${pace(s.zone)}</small></li>`).join("")}</ul></li>`).join("")}</ol></div>`}
 function row(r,next){
  const d=DONE[r.id], done=isDone(r), late=!done&&gap(day(r.date))<0, can=!d&&gap(day(r.date))<=0;
- return `<div class="run${done?" done":""}${r===next?" next":""}"><div class="d num">${fmt(r.date)}</div><div><h3>${esc(r.name)}</h3>
- <div class="kind">${r.kind}, ${r.exact?"about ":""}${r.min} min${late?". Not logged":""}</div>
- ${d?`<p class="log num">Ran ${d.km} km in ${d.time}, ${d.pace}/km${d.note?" ("+esc(d.note)+")":""}</p>`:""}
+ return `<div class="run${done?" done":""}${d?" logged":""}${r===next?" next":""}"><div class="d num">${fmt(r.date)}</div><div><h3>${esc(r.name)}</h3>
+ <div class="kind">${r.kind}, ${r.exact?"about ":""}${r.min} min${d&&d.note?", "+esc(d.note):""}${late?". Not logged":""}</div>
+ ${d?versus(r,d):""}
  <details><summary>Show workout</summary>${orders(r)}</details></div>
  <div class="right num"><span>${dist(r)}</span>${can?`<button type="button" data-id="${r.id}">${done?"Undo":"Mark done"}</button>`:""}</div></div>`}
 function draw(){
@@ -197,7 +222,7 @@ function draw(){
   const open=opened.has(i+1)||filter==="done";
   return `<details class="wk" data-w="${i+1}"${open?" open":""}><summary><strong>Week ${i+1}</strong><span class="sum num">${fmt(w[0].date,{day:"numeric",month:"short"})} to ${fmt(w[4].date,{day:"numeric",month:"short"})}, ≈ ${Math.round(w.reduce((a,r)=>a+r.km,0))} km</span><span class="pips" aria-label="${w.filter(isDone).length} of 5 done">${w.map(cell).join("")}</span></summary>${s.map(r=>row(r,next)).join("")}</details>`}).join("");
  const ran=PLAN.filter(isDone);
- $("log").innerHTML=ran.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Run</th><th>Distance</th><th>Time</th><th>Pace</th></tr></thead><tbody>${ran.map(r=>{const d=DONE[r.id];return `<tr class="num"><td>${fmt(r.date)}</td><td>${esc(r.name)}</td><td>${d?d.km+" km":dist(r)}</td><td>${d?d.time:"Marked done"}</td><td>${d?d.pace+"/km":""}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="mute">Nothing yet. Start with the next run.</p>`;
+ $("log").innerHTML=ran.length?`<div class="scroll"><table><thead><tr><th>Date</th><th>Run</th><th>Plan</th><th>Actual</th><th>Target pace</th><th>Actual pace</th></tr></thead><tbody>${ran.map(r=>{const d=DONE[r.id],s=d&&summary(d);return `<tr class="num"><td>${fmt(r.date)}</td><td>${esc(r.name)}</td><td>${dist(r)}, ${r.exact?"≈ ":""}${r.min} min</td><td>${d?`${d.km} km, ${d.time}`:"Marked done"}</td><td>${s?s.want:""}</td><td>${s?`${s.got}${s.say?`<small>${s.say}</small>`:""}`:d?d.pace+"/km":""}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="mute">Nothing yet. Start with the next run.</p>`;
  const tot=weeks.map(w=>w.reduce((a,r)=>a+r.km,0)), got=weeks.map(w=>w.reduce((a,r)=>a+kmDone(r),0)), max=Math.max(...tot,...got);
  $("chart").innerHTML=tot.map((t,i)=>`<button type="button" data-c="${i}" aria-label="Week ${i+1}: ${Math.round(t)} km planned, ${got[i].toFixed(1)} km run"><span class="col"><span class="v num">${Math.round(t)}</span><span class="p" style="height:${t/max*165}px"><i style="height:${Math.min(100,got[i]/t*100)}%"></i></span></span><span>${i+1}</span></button>`).join("");
  const say=i=>$("read").textContent=`Week ${i+1}: ≈ ${Math.round(tot[i])} km planned, ${got[i].toFixed(1)} km run`;say(cur-1);

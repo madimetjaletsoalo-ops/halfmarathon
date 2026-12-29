@@ -13,6 +13,8 @@ A 14-week half marathon plan with progress, updated from Intervals.icu around 12
 - `index.html`: the page. Built from `src/page.html`, so change that and run `python3 src/build.py`.
 - `plan.json`: every planned run. Built by `python3 src/plan.py plan.json`.
 - `completed.json`: finished runs. `sync.py` adds to it. To fix a wrong match, edit it by hand.
-- `sync.py`: matches runs to the plan.
+- `paces.json`: the target paces. Rebuild the page after changing it. Finished runs keep the targets they had.
+- `sync.py`: matches runs to the plan and records the watch's laps next to each step's target.
+- `steps.py`: turns a planned run into the steps the watch shows.
 
 A run counts for the plan run on the same day. On any other day it fills a run missed earlier that week, or the next one due that week. Runs under half the planned time are ignored.

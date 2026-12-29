@@ -42,6 +42,7 @@ jobs:
             echo "::warning::Add the INTERVALS_API_KEY secret to turn on run updates."
             exit 0
           fi
+          pip install --quiet garmin-fit-sdk==21.223.0
           python3 sync.py
 
       - name: Save new runs

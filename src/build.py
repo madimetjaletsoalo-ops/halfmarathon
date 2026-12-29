@@ -6,5 +6,5 @@ F="\n".join([ff("Barlow",w,f"barlow-latin-{w}-normal.woff2") for w in(400,600)]+
 D=S+"../"
 plan=json.load(open(D+"plan.json"));done=json.load(open(D+"completed.json"))
 rows="[\n"+",\n".join(json.dumps(r,ensure_ascii=False,separators=(",",":")) for r in plan)+"\n]"
-h=open(S+"page.html").read().replace("/*FONTS*/",F).replace("/*PLAN*/",rows).replace("/*DONE*/",json.dumps(done,ensure_ascii=False,indent=1))
+h=open(S+"page.html").read().replace("/*FONTS*/",F).replace("/*PLAN*/",rows).replace("/*PACES*/",open(D+"paces.json").read().strip()).replace("/*DONE*/",json.dumps(done,ensure_ascii=False,indent=1))
 open(D+"index.html","w").write(h);print(len(h))

@@ -4,12 +4,252 @@
   "time": "15:02",
   "pace": "6:02",
   "activity": "i229044178",
-  "note": "treadmill"
+  "note": "treadmill",
+  "seconds": 902,
+  "steps": [
+   {
+    "zone": "rec",
+    "name": "Recovery pace",
+    "want": {
+     "s": 900
+    },
+    "s": 902,
+    "m": 2490,
+    "target": [
+     380,
+     405
+    ]
+   }
+  ]
  },
  "w1d2": {
   "km": 3.69,
   "time": "20:59",
   "pace": "5:41",
-  "activity": "i229216534"
+  "activity": "i229216534",
+  "seconds": 1259,
+  "steps": [
+   {
+    "zone": "warm",
+    "name": "Warm up",
+    "want": {
+     "s": 300
+    },
+    "s": 300,
+    "m": 757,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "k5",
+    "name": "5K pace",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 218,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "jog",
+    "name": "Jog or walk",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 122,
+    "target": [
+     420,
+     465
+    ]
+   },
+   {
+    "zone": "k5",
+    "name": "5K pace",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 235,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "jog",
+    "name": "Jog or walk",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 138,
+    "target": [
+     420,
+     465
+    ]
+   },
+   {
+    "zone": "k5",
+    "name": "5K pace",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 210,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "jog",
+    "name": "Jog or walk",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 143,
+    "target": [
+     420,
+     465
+    ]
+   },
+   {
+    "zone": "k5",
+    "name": "5K pace",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 240,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "jog",
+    "name": "Jog or walk",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 136,
+    "target": [
+     420,
+     465
+    ]
+   },
+   {
+    "zone": "k5",
+    "name": "5K pace",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 215,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "jog",
+    "name": "Jog or walk",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 139,
+    "target": [
+     420,
+     465
+    ]
+   },
+   {
+    "zone": "k5",
+    "name": "5K pace",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 243,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "jog",
+    "name": "Jog or walk",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 133,
+    "target": [
+     420,
+     465
+    ]
+   },
+   {
+    "zone": "k5",
+    "name": "5K pace",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 226,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "jog",
+    "name": "Jog or walk",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 136,
+    "target": [
+     420,
+     465
+    ]
+   },
+   {
+    "zone": "k5",
+    "name": "5K pace",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 260,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "jog",
+    "name": "Jog or walk",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 133,
+    "target": [
+     420,
+     465
+    ]
+   }
+  ]
  }
 }

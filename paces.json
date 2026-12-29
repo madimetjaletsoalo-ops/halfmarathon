@@ -1,0 +1,22 @@
+{
+ "warm":  {"name": "Warm up", "pace": "6:20-6:45"},
+ "cool":  {"name": "Cool down", "pace": "6:20-6:45"},
+ "rec":   {"name": "Recovery pace", "pace": "6:20-6:45"},
+ "easy":  {"name": "Easy", "pace": "6:20-6:45"},
+ "jog":   {"name": "Jog or walk", "pace": "7:00-7:45"},
+ "mile":  {"name": "Mile pace", "pace": "4:50-5:05"},
+ "k5":    {"name": "5K pace", "pace": "5:15-5:30"},
+ "hard":  {"name": "Hard (5K pace)", "pace": "5:15-5:30"},
+ "k10":   {"name": "10K pace", "pace": "5:30-5:45"},
+ "tempo": {"name": "Tempo", "pace": "5:45-6:00"},
+ "half":  {"name": "Half marathon pace", "pace": "5:45-6:00"},
+ "long":  {"name": "Long run", "text": "6:50 at the start, 6:10 by the end",
+           "parts": [["Settle in", "6:40-6:55"], ["Steady", "6:25-6:40"], ["Finish strong", "6:10-6:25"]]},
+ "prog":  {"name": "Tempo, getting faster", "text": "6:00 down to 5:45",
+           "parts": [["Tempo", "5:50-6:00"], ["Tempo faster", "5:45-5:55"]]},
+ "best":  {"name": "Best pace", "text": "by feel, quicker than mile pace"},
+ "hill10": {"name": "Uphill, 10K effort", "text": "by effort"},
+ "hill5": {"name": "Uphill, 5K effort", "text": "by effort"},
+ "hillm": {"name": "Uphill, mile effort", "text": "by effort"},
+ "hillb": {"name": "Uphill, best effort", "text": "by effort"}
+}
