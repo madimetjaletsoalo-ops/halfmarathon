@@ -2,9 +2,14 @@ name: Update dashboard
 
 on:
   schedule:
-    # GitHub uses UTC. 12:00 and 20:00 in South Africa (UTC+2). Runs can start a few minutes late.
-    - cron: "0 10 * * *"
-    - cron: "0 18 * * *"
+    # GitHub uses UTC: these are around 12:00 and 20:00 in South Africa (UTC+2).
+    # It can delay or skip a scheduled run, most often on the hour, so each check has two backups.
+    - cron: "53 9 * * *"
+    - cron: "23 10 * * *"
+    - cron: "53 10 * * *"
+    - cron: "53 17 * * *"
+    - cron: "23 18 * * *"
+    - cron: "53 18 * * *"
   workflow_dispatch:
   push:
     branches: [main]
