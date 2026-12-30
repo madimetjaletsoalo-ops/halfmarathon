@@ -1,6 +1,6 @@
 # Half marathon dashboard
 
-A 14-week half marathon plan with progress, updated from Intervals.icu around 12:00 and 20:00 South African time.
+A 14-week half marathon plan with progress, updated from Intervals.icu through the day (GitHub can start checks hours late).
 
 ## Setup
 
