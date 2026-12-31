@@ -18,3 +18,7 @@ A 14-week half marathon plan with progress, updated from Intervals.icu through t
 - `steps.py`: turns a planned run into the steps the watch shows.
 
 A run counts for the plan run on the same day. On any other day it fills a run missed earlier that week, or the next one due that week. Runs under half the planned time are ignored.
+
+## Refresh button
+
+"Refresh runs" starts the same update at once. It needs a fine-grained GitHub token for this repository only, with Actions set to read and write. The page asks for it once per device and keeps it in that browser. Never commit a token here.

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Road to Durban City Marathon</title>
 <meta name="description" content="14 weeks, 70 runs, one half marathon.">
@@ -26,6 +27,15 @@ header{padding-top:40px;padding-bottom:28px}
 header p{margin-top:18px;font:600 clamp(20px,3vw,26px)/1.25 var(--cond);max-width:34ch}
 section{padding-top:64px}
 section>p{margin-top:8px;max-width:62ch;color:var(--mute)}
+.fresh{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;margin-top:22px;min-height:44px}
+.fresh span{color:var(--mute);max-width:56ch;flex:1 1 240px}
+button:disabled{color:var(--mute);border-color:var(--line);cursor:progress}
+#forget{margin-top:16px}
+dialog{margin:auto;width:min(560px,calc(100% - 32px));background:var(--black);color:var(--bone);border:1px solid #6b685e;border-radius:3px;padding:28px}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog p{margin-top:10px;color:var(--mute)}dialog ol{margin:16px 0;padding-left:22px;list-style:decimal}dialog li{margin-top:8px}dialog a{color:var(--lcd)}
+dialog label{display:block;font:700 18px/1.3 var(--cond)}
+dialog input{width:100%;margin-top:6px;min-height:44px;padding:8px 12px;font:400 17px/1.3 var(--body,inherit);color:var(--bone);background:#1b1a17;border:1px solid #6b685e;border-radius:3px}
 /* watch */
 .watch{background:var(--lcd);color:var(--ink);border-radius:14px;box-shadow:0 0 0 6px #000,0 0 0 8px var(--line);margin:8px;display:grid;grid-template-columns:auto 1fr;gap:28px 48px;padding:32px}
 .watch .lab{font:700 18px/1.2 var(--cond);text-transform:uppercase}
@@ -122,6 +132,7 @@ footer p{margin-top:16px;color:var(--mute);max-width:62ch}
 <header>
  <h1>Road to Durban City Marathon</h1>
  <p>14 weeks. 70 runs. One half marathon.</p>
+ <div class="fresh"><button type="button" id="refresh">Refresh runs</button><span class="num" id="checked" role="status"></span></div>
 </header>
 <main>
  <div class="watch" id="watch"></div>
@@ -140,7 +151,19 @@ footer p{margin-top:16px;color:var(--mute);max-width:62ch}
   <div class="scroll"><table id="paces"></table></div></section>
 </main>
 <footer><strong>Missed a run? Good. Run the next one.</strong>
- <p>Built on the Nike Run Club 14-week half marathon plan. The second speed run sits on Thursday, so there is an easy day before each long run. Personal project, not affiliated with Nike, the race, David Goggins or Jocko Willink.</p><p class="num" id="checked"></p></footer>
+ <p>Built on the Nike Run Club 14-week half marathon plan. The second speed run sits on Thursday, so there is an easy day before each long run. Personal project, not affiliated with Nike, the race, David Goggins or Jocko Willink.</p><button type="button" id="forget" hidden>Remove refresh key from this device</button></footer>
+<dialog id="setup" aria-labelledby="hs"><form>
+ <h2 id="hs">Set up refresh</h2>
+ <p id="why">Only the owner of this dashboard can start an update. You do this once on each device.</p>
+ <ol>
+  <li><a id="mk" target="_blank" rel="noopener">Open the GitHub key page</a>, signed in as <b>madimetjaletsoalo-ops</b>. The name, expiry and permission are filled in.</li>
+  <li>Under Repository access, choose <b>Only select repositories</b>, then <b>halfmarathon</b>.</li>
+  <li>Generate the key, copy it and paste it here.</li>
+ </ol>
+ <label for="key">GitHub key</label><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+ <p>The key stays in this browser. It can only start and manage this dashboard's updates. Don't add it on a shared device.</p>
+ <div class="tabs"><button type="submit" aria-pressed="true">Save and refresh</button><button type="button" id="cancel">Cancel</button></div>
+</form></dialog>
 <script>
 const PLAN = [
 {"id":"w1d1","week":1,"date":"2026-12-28","type":"recovery","kind":"Recovery","name":"14 Weeks to Go","km":2.3,"min":15,"exact":false,"groups":[{"reps":1,"steps":[{"zone":"rec","s":900}]}]},
@@ -468,6 +491,210 @@ let DONE = {
     ]
    }
   ]
+ },
+ "w1d3": {
+  "km": 4.54,
+  "time": "26:00",
+  "seconds": 1560,
+  "pace": "5:44",
+  "activity": "i230265053",
+  "steps": [
+   {
+    "zone": "warm",
+    "name": "Warm up",
+    "want": {
+     "s": 300
+    },
+    "s": 300,
+    "m": 770,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 226,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 313,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 218,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 296,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 237,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 306,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 241,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 301,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 230,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 306,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 226,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 294,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 247,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 313,
+    "target": [
+     380,
+     405
+    ]
+   }
+  ]
  }
 };
 const RAW = {
@@ -586,11 +813,52 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(b.dataset.id){const id=b.dataset.id;mine[id]?delete mine[id]:mine[id]=1;try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(x){}draw()}});
 $("weeks").addEventListener("toggle",e=>{const w=e.target.dataset.w;if(w&&filter!=="done")e.target.open?opened.add(+w):opened.delete(+w)},true);
 draw();
-const load=f=>fetch(f,{cache:"no-cache"}).then(r=>r.ok?r.json():Promise.reject(r.status));
+const load=f=>fetch(f+"?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():Promise.reject(r.status));
+const say=t=>$("checked").textContent=t;
+const when=c=>"Last checked for new runs: "+new Date(c.at).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+".";
+const show=d=>{DONE=d;const nx=PLAN.find(r=>!isDone(r)&&gap(day(r.date))>=0);if(nx)opened.add(nx.week);draw()};
 if(location.protocol!=="file:"){
- load("completed.json").then(d=>{DONE=d;const nx=PLAN.find(r=>!isDone(r)&&gap(day(r.date))>=0);if(nx)opened.add(nx.week);draw()}).catch(()=>{});
- load("checked.json").then(c=>{$("checked").textContent="Last checked for new runs: "+new Date(c.at).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+"."}).catch(()=>{});
+ load("completed.json").then(show).catch(()=>{});
+ load("checked.json").then(c=>{if(!busy)say(when(c))}).catch(()=>{});
 }
+
+// Refresh button: starts the update job on GitHub, waits for it, then reloads the runs.
+// The key is pasted by the owner and kept in this browser only. Never put one in this file.
+const REPO="madimetjaletsoalo-ops/halfmarathon", API=`https://api.github.com/repos/${REPO}/actions/`, TOKEN="hm-refresh-key";
+$("mk").href="https://github.com/settings/personal-access-tokens/new?"+new URLSearchParams({name:"Half marathon refresh button",description:"Starts the dashboard update",target_name:"madimetjaletsoalo-ops",expires_in:"150",actions:"write"});
+let busy=false, token=null; try{token=localStorage.getItem(TOKEN)}catch(e){}
+const keep=t=>{token=t;try{t?localStorage.setItem(TOKEN,t):localStorage.removeItem(TOKEN)}catch(e){}$("forget").hidden=!t};
+const wait=s=>new Promise(f=>setTimeout(f,s*1000));
+const gh=(path,body)=>fetch(API+path,{method:body?"POST":"GET",cache:"no-store",headers:{Accept:"application/vnd.github+json",Authorization:"Bearer "+token},body:body&&JSON.stringify(body)});
+const setup=why=>{if(why)$("why").textContent=why;$("key").value="";$("setup").showModal()};
+async function refresh(){
+ if(busy)return; if(!token)return setup();
+ busy=true;$("refresh").disabled=true;say("Checking for new runs. This takes about a minute.");
+ try{
+  const before=new Set(Object.keys(DONE)), old=await load("checked.json").then(c=>c.at).catch(()=>null);
+  const r=await gh("workflows/dashboard.yml/dispatches",{ref:"main",return_run_details:true});
+  if(r.status===401){keep(null);say("");return setup("GitHub didn't accept that key. It may have expired or been copied incompletely. Make a new one below.")}
+  if(r.status===403||r.status===404){keep(null);say("");return setup("That key can't start this update. Make a new one with access to the halfmarathon repository and Actions set to read and write.")}
+  if(!r.ok)return say("GitHub couldn't start the update. Try again in a few minutes.");
+  const id=(r.status===200?await r.json().catch(()=>({})):{}).workflow_run_id;
+  for(let n=0;n<45;n++){
+   await wait(4);
+   const c=await load("checked.json").catch(()=>null);
+   if(c&&c.at!==old){
+    const d=await load("completed.json"), fresh=PLAN.filter(p=>d[p.id]&&!before.has(p.id)).map(p=>p.name);show(d);
+    return say(fresh.length?`Added ${fresh.join(" and ")}.`:"No new runs found. If you just finished one, sync your watch with Garmin Connect, then refresh again.")}
+   if(id&&n%3===2){const s=await gh("runs/"+id).then(x=>x.ok?x.json():{}).catch(()=>({}));
+    if(s.status==="completed"&&s.conclusion!=="success")return say("The update failed on GitHub. Try again in a few minutes.")}
+  }
+  say("The update is taking longer than usual. Reload this page in a few minutes.");
+ }catch(e){say("Couldn't reach GitHub. Check your connection and try again.")}
+ finally{busy=false;$("refresh").disabled=false}
+}
+$("forget").hidden=!token;
+$("refresh").addEventListener("click",refresh);
+$("cancel").addEventListener("click",()=>$("setup").close());
+$("forget").addEventListener("click",()=>{keep(null);say("Refresh key removed from this device.")});
+$("setup").querySelector("form").addEventListener("submit",e=>{e.preventDefault();const t=$("key").value.trim();if(!t)return;keep(t);$("key").value="";$("setup").close();refresh()});
 </script>
 </body>
 </html>
