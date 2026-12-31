@@ -251,5 +251,209 @@
     ]
    }
   ]
+ },
+ "w1d3": {
+  "km": 4.54,
+  "time": "26:00",
+  "seconds": 1560,
+  "pace": "5:44",
+  "activity": "i230265053",
+  "steps": [
+   {
+    "zone": "warm",
+    "name": "Warm up",
+    "want": {
+     "s": 300
+    },
+    "s": 300,
+    "m": 770,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 226,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 313,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 218,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 296,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 237,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 306,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 241,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 301,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 230,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 306,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 226,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 294,
+    "target": [
+     380,
+     405
+    ]
+   },
+   {
+    "zone": "hard",
+    "name": "Hard (5K pace)",
+    "want": {
+     "s": 60
+    },
+    "s": 60,
+    "m": 247,
+    "target": [
+     315,
+     330
+    ]
+   },
+   {
+    "zone": "easy",
+    "name": "Easy",
+    "want": {
+     "s": 120
+    },
+    "s": 120,
+    "m": 313,
+    "target": [
+     380,
+     405
+    ]
+   }
+  ]
  }
 }
