@@ -11,6 +11,7 @@ A 14-week half marathon plan with progress, updated from Intervals.icu through t
 ## Files
 
 - `index.html`: the page. Built from `src/page.html`, so change that and run `python3 src/build.py`.
+- `apple-touch-icon.png`: the icon iPhones use for Favourites and the Home Screen.
 - `plan.json`: every planned run. Built by `python3 src/plan.py plan.json`.
 - `completed.json`: finished runs. `sync.py` adds to it. To fix a wrong match, edit it by hand.
 - `paces.json`: the target paces. Rebuild the page after changing it. Finished runs keep the targets they had.
