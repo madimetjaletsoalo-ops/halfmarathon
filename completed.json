@@ -455,5 +455,28 @@
     ]
    }
   ]
+ },
+ "w1d4": {
+  "km": 3.96,
+  "time": "25:39",
+  "seconds": 1539,
+  "pace": "6:29",
+  "activity": "i230886426",
+  "note": "treadmill",
+  "steps": [
+   {
+    "zone": "rec",
+    "name": "Recovery pace",
+    "want": {
+     "s": 1500
+    },
+    "s": 1500,
+    "m": 3844,
+    "target": [
+     380,
+     405
+    ]
+   }
+  ]
  }
 }
