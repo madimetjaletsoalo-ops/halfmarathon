@@ -478,5 +478,53 @@
     ]
    }
   ]
+ },
+ "w1d5": {
+  "km": 5.02,
+  "time": "31:12",
+  "seconds": 1872,
+  "pace": "6:13",
+  "activity": "i231198208",
+  "steps": [
+   {
+    "zone": "long",
+    "name": "Settle in",
+    "want": {
+     "m": 1700
+    },
+    "s": 641,
+    "m": 1700,
+    "target": [
+     400,
+     415
+    ]
+   },
+   {
+    "zone": "long",
+    "name": "Steady",
+    "want": {
+     "m": 1700
+    },
+    "s": 632,
+    "m": 1700,
+    "target": [
+     385,
+     400
+    ]
+   },
+   {
+    "zone": "long",
+    "name": "Finish strong",
+    "want": {
+     "m": 1600
+    },
+    "s": 598,
+    "m": 1600,
+    "target": [
+     370,
+     385
+    ]
+   }
+  ]
  }
 }
